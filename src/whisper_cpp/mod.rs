@@ -110,6 +110,12 @@ pub struct WhisperInferenceParams {
 
     /// Initial prompt to provide context to the model.
     pub initial_prompt: Option<String>,
+
+    /// Maximum number of text context tokens to use for anti-repetition.
+    pub n_max_text_ctx: Option<i32>,
+
+    /// Entropy threshold for anti-repetition.
+    pub entropy_thold: Option<f32>,
 }
 
 impl Default for WhisperInferenceParams {
@@ -126,6 +132,8 @@ impl Default for WhisperInferenceParams {
             no_speech_thold: 0.2,
             n_threads: 0,
             initial_prompt: None,
+            n_max_text_ctx: None,
+            entropy_thold: None,
         }
     }
 }
@@ -226,6 +234,12 @@ impl WhisperEngine {
 
         if let Some(ref prompt) = params.initial_prompt {
             full_params.set_initial_prompt(prompt);
+        }
+        if let Some(n) = params.n_max_text_ctx {
+            full_params.set_n_max_text_ctx(n);
+        }
+        if let Some(t) = params.entropy_thold {
+            full_params.set_entropy_thold(t);
         }
 
         self.state
